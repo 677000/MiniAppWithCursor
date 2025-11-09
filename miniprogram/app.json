@@ -14,9 +14,7 @@
       "desc": "需要使用相机扫描二维码"
     }
   },
-  "requiredPrivateInfos": [
-    "camera"
-  ],
+  "requiredPrivateInfos": [],
   "style": "v2",
   "rendererOptions": {
     "skyline": {

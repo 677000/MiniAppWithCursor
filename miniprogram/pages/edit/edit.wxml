@@ -2,9 +2,12 @@
 <navigation-bar title="编辑内容" back="{{true}}" color="black" background="#FFF"></navigation-bar>
 <scroll-view class="scrollarea" scroll-y type="list">
   <view class="container">
+    <!-- 请输入标题 -->
+    TODO标题
+    <!-- TODO添加封面？ -->
     <!-- 文本输入 -->
     <view class="section">
-      <view class="section-title">文本内容</view>
+      <view class="section-title">写点什么</view>
       <textarea 
         class="textarea" 
         placeholder="请输入文本内容（最多1000字）" 
@@ -45,7 +48,7 @@
       </view>
     </view>
 
-    <!-- 音频录制 -->
+    <!-- 音频录制：TODO支持实时录音和上传.mp4格式的音频 -->
     <view class="section">
       <view class="section-title">音频录制（最多30分钟）</view>
       <view class="audio-section">
