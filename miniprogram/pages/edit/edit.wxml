@@ -1,0 +1,103 @@
+<!--edit.wxml-->
+<navigation-bar title="编辑内容" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    <!-- 文本输入 -->
+    <view class="section">
+      <view class="section-title">文本内容</view>
+      <textarea 
+        class="textarea" 
+        placeholder="请输入文本内容（最多1000字）" 
+        value="{{text}}"
+        maxlength="{{maxTextLength}}"
+        bindinput="onTextInput"
+      ></textarea>
+      <view class="text-count">{{textLength}}/{{maxTextLength}}</view>
+    </view>
+
+    <!-- 图片上传 -->
+    <view class="section">
+      <view class="section-title">图片上传</view>
+      <view class="media-list">
+        <view class="media-item" wx:for="{{images}}" wx:key="index">
+          <image class="media-preview" src="{{item}}" mode="aspectFill"></image>
+          <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}">×</view>
+        </view>
+        <view class="add-btn" bindtap="chooseImages" wx:if="{{images.length < 9}}">
+          <text class="add-icon">+</text>
+          <text class="add-text">添加图片</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 视频上传 -->
+    <view class="section">
+      <view class="section-title">视频上传（最多10个）</view>
+      <view class="media-list">
+        <view class="media-item video-item" wx:for="{{videos}}" wx:key="index">
+          <video class="media-preview" src="{{item}}" controls></video>
+          <view class="delete-btn" bindtap="deleteVideo" data-index="{{index}}">×</view>
+        </view>
+        <view class="add-btn" bindtap="chooseVideos" wx:if="{{videos.length < 10}}">
+          <text class="add-icon">+</text>
+          <text class="add-text">添加视频</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 音频录制 -->
+    <view class="section">
+      <view class="section-title">音频录制（最多30分钟）</view>
+      <view class="audio-section">
+        <view wx:if="{{!audioUrl && !isRecording}}">
+          <button class="record-btn" bindtap="startRecord">开始录音</button>
+        </view>
+        <view wx:if="{{isRecording}}" class="recording">
+          <text class="recording-text">录音中... {{formatTime(recordingTimer)}}</text>
+          <button class="stop-btn" bindtap="stopRecord">停止录音</button>
+        </view>
+        <view wx:if="{{audioUrl && !isRecording}}" class="audio-player">
+          <text class="audio-info">录音时长: {{formatTime(Math.floor(audioDuration / 1000))}}</text>
+          <audio class="audio-control" src="{{audioUrl}}" controls></audio>
+          <button class="delete-audio-btn" bindtap="deleteAudio">删除</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="preview-btn" bindtap="showPreview">预览</button>
+      <button class="submit-btn" bindtap="onSubmit">提交</button>
+    </view>
+  </view>
+</scroll-view>
+
+<!-- 预览弹窗 -->
+<view class="preview-modal" wx:if="{{showPreview}}" bindtap="closePreview">
+  <view class="preview-content" catchtap="">
+    <view class="preview-header">
+      <text class="preview-title">内容预览</text>
+      <text class="close-btn" bindtap="closePreview">×</text>
+    </view>
+    <scroll-view class="preview-body" scroll-y>
+      <!-- 文本预览 -->
+      <view wx:if="{{text}}" class="preview-text">{{text}}</view>
+      
+      <!-- 图片预览 -->
+      <view wx:if="{{images.length > 0}}" class="preview-images">
+        <image wx:for="{{images}}" wx:key="index" class="preview-image" src="{{item}}" mode="widthFix"></image>
+      </view>
+      
+      <!-- 视频预览 -->
+      <view wx:if="{{videos.length > 0}}" class="preview-videos">
+        <video wx:for="{{videos}}" wx:key="index" class="preview-video" src="{{item}}" controls></video>
+      </view>
+      
+      <!-- 音频预览 -->
+      <view wx:if="{{audioUrl}}" class="preview-audio">
+        <audio class="preview-audio-control" src="{{audioUrl}}" controls></audio>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+

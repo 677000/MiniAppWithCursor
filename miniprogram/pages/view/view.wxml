@@ -1,0 +1,69 @@
+<!--view.wxml-->
+<navigation-bar title="查看内容" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    <view wx:if="{{loading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+
+    <view wx:elif="{{content}}" class="content">
+      <!-- 创建时间 -->
+      <view class="create-time" wx:if="{{content.createTime}}">
+        <text>创建时间: {{formatTime(content.createTime)}}</text>
+      </view>
+
+      <!-- 文本内容 -->
+      <view wx:if="{{content.text}}" class="section">
+        <view class="section-title">文本内容</view>
+        <view class="text-content">{{content.text}}</view>
+      </view>
+
+      <!-- 图片内容 -->
+      <view wx:if="{{content.images && content.images.length > 0}}" class="section">
+        <view class="section-title">图片 ({{content.images.length}})</view>
+        <view class="images-list">
+          <image 
+            wx:for="{{content.images}}" 
+            wx:key="index"
+            class="content-image" 
+            src="{{item}}" 
+            mode="widthFix"
+            bindtap="previewImage"
+            data-url="{{item}}"
+          ></image>
+        </view>
+      </view>
+
+      <!-- 视频内容 -->
+      <view wx:if="{{content.videos && content.videos.length > 0}}" class="section">
+        <view class="section-title">视频 ({{content.videos.length}})</view>
+        <view class="videos-list">
+          <video 
+            wx:for="{{content.videos}}" 
+            wx:key="index"
+            class="content-video" 
+            src="{{item}}" 
+            controls
+          ></video>
+        </view>
+      </view>
+
+      <!-- 音频内容 -->
+      <view wx:if="{{content.audio}}" class="section">
+        <view class="section-title">音频</view>
+        <view class="audio-section">
+          <text wx:if="{{content.audioDuration}}" class="audio-duration">
+            时长: {{formatDuration(content.audioDuration)}}
+          </text>
+          <audio class="audio-player" src="{{content.audio}}" controls></audio>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty">
+      <text>内容不存在</text>
+      <button class="scan-btn" bindtap="scanQRCode">扫描二维码</button>
+    </view>
+  </view>
+</scroll-view>
+
